@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registro - DateDog</title>
+  <style>
+    body {
+      background-color: #D9E6F6;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 450px;
+      margin: 120px auto 0;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #87C4FF;
+      border-radius: 10px;
+      background-color: #f0f8ff;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+
+    button[type="submit"] {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      background-color: #52D1D4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #3bbabc;
+    }
+
+    .menu-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #52D1D4;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 3px;
+      background-color: white;
+      margin: 3px 0;
+      border-radius: 2px;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -260px;
+      width: 250px;
+      height: 100vh;
+      background-color: #ffffff;
+      box-shadow: -3px 0 8px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #52D1D4;
+      padding: 30px 20px;
+      transition: right 0.3s ease-in-out;
+      z-index: 1000;
+    }
+
+    .sidebar.open {
+      right: 0;
+    }
+
+    .sidebar h3 {
+      color: #2C3E50;
+      margin-bottom: 25px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .sidebar a {
+      display: block;
+      text-decoration: none;
+      color: #2C3E50;
+      background-color: #f0f8ff;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+
+    .sidebar a:hover {
+      background-color: #7EBEF3;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="menu-toggle" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="sidebar" id="sidebar">
+    <h3>Menú</h3>
+    <a href="home.html">🏠 Inicio</a>
+    <a href="detalle_usuario.html">👤 Mi Perfil</a>
+    <a href="editar_usuario.html">✏️ Editar Perfil</a>
+    <a href="crear_perro.html">➕ Crear Perro</a>
+    <a href="consulta_perros.html">🔍 Buscar Perros</a>
+    <a href="consulta_usuario.html">📇 Buscar Dueños</a>
+    <a href="favoritos.html">⭐ Favoritos</a>
+    <a href="historial.html">🕓 Historial</a>
+    <a href="login.html">🚪 Cerrar Sesión</a>
+  </div>
+
+  <div class="form-container">
+    <h2>Crear Cuenta</h2>
+    <form>
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" required>
+
+      <label for="apellido">Apellido</label>
+      <input type="text" id="apellido" required>
+
+      <label for="edad">Edad</label>
+      <input type="number" id="edad" required>
+
+      <label for="sexo">Sexo</label>
+      <input type="text" id="sexo" required>
+
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" required>
+
+      <label for="contrasena">Contraseña</label>
+      <input type="password" id="contrasena" required>
+
+      <label for="ciudad">Ciudad</label>
+      <input type="text" id="ciudad" required>
+
+      <label for="municipio">Municipio</label>
+      <input type="text" id="municipio" required>
+
+      <label for="provincia">Provincia</label>
+      <input type="text" id="provincia" required>
+
+      <label for="pais">País</label>
+      <input type="text" id="pais" required>
+
+      <button type="submit">Registrarme</button>
+    </form>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

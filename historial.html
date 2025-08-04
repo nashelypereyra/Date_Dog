@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Historial de Perros - DateDog</title>
+  <style>
+    body {
+      background-color: #D9E6F6;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 120px auto 40px;
+      background-color: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2C3E50;
+      margin-bottom: 25px;
+    }
+
+    .dog-history {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .dog-card {
+      background-color: #f0f8ff;
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .dog-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .dog-card h4 {
+      margin: 10px 0 5px;
+      color: #2C3E50;
+    }
+
+    .dog-card p {
+      margin: 0;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .menu-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #52D1D4;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 3px;
+      background-color: white;
+      margin: 3px 0;
+      border-radius: 2px;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -260px;
+      width: 250px;
+      height: 100vh;
+      background-color: #ffffff;
+      box-shadow: -3px 0 8px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #52D1D4;
+      padding: 30px 20px;
+      transition: right 0.3s ease-in-out;
+      z-index: 1000;
+    }
+
+    .sidebar.open {
+      right: 0;
+    }
+
+    .sidebar h3 {
+      color: #2C3E50;
+      margin-bottom: 25px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .sidebar a {
+      display: block;
+      text-decoration: none;
+      color: #2C3E50;
+      background-color: #f0f8ff;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+
+    .sidebar a:hover {
+      background-color: #7EBEF3;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-toggle" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="sidebar" id="sidebar">
+    <h3>Menú</h3>
+    <a href="home.html">🏠 Inicio</a>
+    <a href="detalle_usuario.html">👤 Mi Perfil</a>
+    <a href="editar_usuario.html">✏️ Editar Perfil</a>
+    <a href="crear_perro.html">➕ Crear Perro</a>
+    <a href="consulta_perros.html">🔍 Buscar Perros</a>
+    <a href="consulta_usuario.html">📇 Buscar Dueños</a>
+    <a href="favoritos.html">⭐ Favoritos</a>
+    <a href="historial.html">🕓 Historial</a>
+    <a href="login.html">🚪 Cerrar Sesión</a>
+  </div>
+
+  <div class="container">
+    <h2>Historial de Perros Visitados</h2>
+    <div class="dog-history">
+      <div class="dog-card">
+        <img src="./images/pitbull.jpg" alt="Perro Visitado 1">
+        <h4>Rocky</h4>
+        <p>Pitbull, Macho</p>
+        <p>🎂 Nacido el: 10/04/2020</p>
+      </div>
+      <div class="dog-card">
+        <img src="./images/beagle.jpg" alt="Perro Visitado 2">
+        <h4>Bella</h4>
+        <p>Beagle, Hembra</p>
+        <p>🎂 Nacida el: 22/08/2021</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - DateDog</title>
+  <style>
+    body {
+      background-color: #D9E6F6;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      margin: 120px auto 0;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #87C4FF;
+      border-radius: 10px;
+      background-color: #f0f8ff;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+
+    button[type="submit"] {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      background-color: #52D1D4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #3bbabc;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Iniciar Sesión</h2>
+    <form>
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" placeholder="Nombre de usuario" required />
+
+      <label for="contrasena">Contraseña</label>
+      <input type="password" id="contrasena" placeholder="********" required />
+
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
